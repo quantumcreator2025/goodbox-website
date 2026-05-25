@@ -528,6 +528,50 @@
             padding: 80px 0;
         }
 
+        /* Payment Notification */
+        .payment-notification {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 2000;
+            max-width: 400px;
+            text-align: center;
+            display: none;
+        }
+
+        .payment-notification.success {
+            border-left: 5px solid #28a745;
+        }
+
+        .payment-notification.error {
+            border-left: 5px solid #dc3545;
+        }
+
+        .payment-notification h3 {
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .payment-notification p {
+            color: var(--text-light);
+        }
+
+        .payment-notification .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
         /* =========================================
            4. FOOTER (MASTER TEMPLATE)
            ========================================= */
@@ -635,6 +679,13 @@
 </head>
 <body>
 
+    <!-- Payment Notification -->
+    <div id="payment-notification" class="payment-notification">
+        <button class="close-btn" onclick="closeNotification()">&times;</button>
+        <h3 id="notification-title"></h3>
+        <p id="notification-message"></p>
+    </div>
+
     <!-- NAVIGATION (MASTER TEMPLATE) -->
     <nav class="navbar">
         <div class="container nav-container">
@@ -665,7 +716,7 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <h1 class="hero-title">Donate with Dignity</h1>
-            <p class="hero-subtitle">“Every contribution becomes food, safety, and hope for someone who needs it most.”</p>
+            <p class="hero-subtitle">"Every contribution becomes food, safety, and hope for someone who needs it most."</p>
             <p class="hero-desc">
                 Your support isn't just financial; it is emotional and life-changing. With transparency at our core, we ensure that every rupee you donate translates into a meal, a blanket, or medical aid delivered directly to those in need, preserving their dignity.
             </p>
@@ -688,7 +739,7 @@
                         <div class="amount-big">₹250</div>
                         <p class="impact-text">Meal support for 2–3 people</p>
                     </div>
-                    <button class="card-btn" onclick="document.getElementById('qr-section').scrollIntoView();">Donate ₹250</button>
+                    <button class="card-btn" onclick="openRazorpayCheckout(250, 'Meal support for 2–3 people')">Donate ₹250</button>
                 </div>
 
                 <!-- Row 1, Item 2 -->
@@ -697,7 +748,7 @@
                         <div class="amount-big">₹500</div>
                         <p class="impact-text">Dry ration essentials for a family</p>
                     </div>
-                    <button class="card-btn" onclick="document.getElementById('qr-section').scrollIntoView();">Donate ₹500</button>
+                    <button class="card-btn" onclick="openRazorpayCheckout(500, 'Dry ration essentials for a family')">Donate ₹500</button>
                 </div>
 
                 <!-- Row 1, Item 3 -->
@@ -706,7 +757,7 @@
                         <div class="amount-big">₹1,000</div>
                         <p class="impact-text">Hygiene kits + drinking water support</p>
                     </div>
-                    <button class="card-btn" onclick="document.getElementById('qr-section').scrollIntoView();">Donate ₹1,000</button>
+                    <button class="card-btn" onclick="openRazorpayCheckout(1000, 'Hygiene kits + drinking water support')">Donate ₹1,000</button>
                 </div>
 
                 <!-- Row 2, Item 1 -->
@@ -715,7 +766,7 @@
                         <div class="amount-big">₹2,500</div>
                         <p class="impact-text">Blanket + seasonal relief kit</p>
                     </div>
-                    <button class="card-btn" onclick="document.getElementById('qr-section').scrollIntoView();">Donate ₹2,500</button>
+                    <button class="card-btn" onclick="openRazorpayCheckout(2500, 'Blanket + seasonal relief kit')">Donate ₹2,500</button>
                 </div>
 
                 <!-- Row 2, Item 2 -->
@@ -724,17 +775,17 @@
                         <div class="amount-big">₹5,000</div>
                         <p class="impact-text">Support for basic medical aid / first-aid supplies</p>
                     </div>
-                    <button class="card-btn" onclick="document.getElementById('qr-section').scrollIntoView();">Donate ₹5,000</button>
+                    <button class="card-btn" onclick="openRazorpayCheckout(5000, 'Support for basic medical aid / first-aid supplies')">Donate ₹5,000</button>
                 </div>
 
                 <!-- Row 2, Item 3 -->
                 <div class="donation-card">
                     <div class="custom-amount-container">
                         <label style="font-weight:700; color:var(--primary-color);">Enter Custom Amount</label>
-                        <input type="number" class="custom-input" placeholder="₹ 00">
+                        <input type="number" id="custom-amount" class="custom-input" placeholder="₹ 00">
                         <p class="impact-text">Support whatever cause you wish.</p>
                     </div>
-                    <button class="card-btn" onclick="document.getElementById('qr-section').scrollIntoView();">Donate Custom</button>
+                    <button class="card-btn" onclick="openCustomRazorpayCheckout()">Donate Custom</button>
                 </div>
             </div>
         </div>
@@ -748,7 +799,6 @@
             </div>
 
             <div class="qr-box">
-                <!-- FIX ADDED HERE: margin: 0 auto -->
                 <img src="assets/images/donation-qr.jpg" alt="QR Code" style="border-radius: 8px; width: 250px; height: 250px; object-fit: cover; margin: 0 auto;">
                 <div class="payment-methods">UPI | Bank Transfer | Online Contribution</div>
                 <p class="qr-note">(Scan to contribute securely and be part of the impact.)</p>
@@ -812,7 +862,7 @@
     <section class="section-padding other-ways-section">
         <div class="container">
             <div class="text-center">
-                <h2 class="section-title">Not Everyone Can Donate Money — And That’s Okay</h2>
+                <h2 class="section-title">Not Everyone Can Donate Money — And That's Okay</h2>
                 <p class="intro-text">Your time and skills are just as valuable as money.</p>
             </div>
 
@@ -861,9 +911,9 @@
         <div class="container">
             <h2 style="font-family: var(--font-heading); font-size: 3rem; margin-bottom: 20px;">Not charity. Just humanity.</h2>
             <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; opacity: 0.9;">
-                “When you donate, you don’t just give money — you give someone a moment of relief, dignity, and hope.”
+                "When you donate, you don't just give money — you give someone a moment of relief, dignity, and hope."
             </p>
-            <a href="#qr-section" class="btn btn-outline" style="background: var(--white); color: var(--primary-color);">Scan QR & Support Now</a>
+            <a href="#" class="btn btn-outline" style="background: var(--white); color: var(--primary-color);" onclick="openRazorpayCheckout(1000, 'General Donation')">Donate Now</a>
         </div>
     </section>
 
@@ -928,8 +978,97 @@
         </div>
     </footer>
 
-    <!-- Minimal JS -->
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <!-- Custom JavaScript for Razorpay Integration -->
     <script>
+        // Razorpay Configuration
+        const RAZORPAY_KEY_ID = "rzp_live_Sta5a4mW9l8Kr0"; // LIVE Razorpay Key
+        const RAZORPAY_CURRENCY = "INR";
+        const RAZORPAY_NAME = "The Good Box Charitable Trust";
+        const RAZORPAY_IMAGE = "https://www.thegoodboxproject.org/assets/images/logo.png";
+        const RAZORPAY_DESCRIPTION = "Donation to The Good Box Project";
+        const RAZORPAY_THEME = { color: "#3A5F40" }; // Primary color from your CSS
+
+        // Function to open Razorpay checkout
+        function openRazorpayCheckout(amount, description) {
+            const options = {
+                key: RAZORPAY_KEY_ID,
+                amount: amount * 100, // Convert to paise
+                currency: RAZORPAY_CURRENCY,
+                name: RAZORPAY_NAME,
+                description: description,
+                image: RAZORPAY_IMAGE,
+                theme: RAZORPAY_THEME,
+                handler: function (response) {
+                    // Payment successful
+                    showNotification("Payment Successful", "Thank you for your generous donation! A receipt has been sent to your email.");
+                    console.log("Payment successful:", response);
+                },
+                prefill: {
+                    name: "",
+                    email: "",
+                    contact: ""
+                },
+                notes: {
+                    donation_type: "Online",
+                    project: "General Donation"
+                }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        // Function for custom donation amount
+        function openCustomRazorpayCheckout() {
+            const customAmountInput = document.getElementById('custom-amount');
+            const amount = parseFloat(customAmountInput.value);
+            
+            if (isNaN(amount) || amount <= 0) {
+                showNotification("Invalid Amount", "Please enter a valid donation amount greater than 0.");
+                return;
+            }
+            
+            openRazorpayCheckout(amount, "Custom Donation Amount");
+        }
+
+        // Function to show payment notification
+        function showNotification(title, message, isSuccess = true) {
+            const notification = document.getElementById('payment-notification');
+            const titleElement = document.getElementById('notification-title');
+            const messageElement = document.getElementById('notification-message');
+            
+            titleElement.textContent = title;
+            messageElement.textContent = message;
+            
+            // Reset classes
+            notification.className = 'payment-notification';
+            
+            // Add success or error class
+            if (isSuccess) {
+                notification.classList.add('success');
+            } else {
+                notification.classList.add('error');
+            }
+            
+            // Show notification
+            notification.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                closeNotification();
+            }, 5000);
+        }
+
+        // Function to close notification
+        function closeNotification() {
+            const notification = document.getElementById('payment-notification');
+            notification.style.display = 'none';
+        }
+
+        // Hamburger menu toggle
         document.addEventListener('DOMContentLoaded', () => {
             const hamburger = document.querySelector('.hamburger');
             const navMenu = document.querySelector('.nav-menu');
