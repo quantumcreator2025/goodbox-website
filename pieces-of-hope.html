@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pieces of Hope | The Good Box Project</title>
+    <meta name="description" content="Pieces of Hope: real needs, shown as pictures that fill in as verified contributions arrive. Give any amount and help complete the picture.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.thegoodboxproject.org/pieces-of-hope.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Good Box Project">
+    <meta property="og:title" content="Pieces of Hope | The Good Box Project">
+    <meta property="og:description" content="Every contribution completes the picture. Give any amount towards a real need.">
+    <meta property="og:url" content="https://www.thegoodboxproject.org/pieces-of-hope.html">
+    <meta property="og:image" content="https://www.thegoodboxproject.org/assets/images/logo.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/poh-shell.css">
+    <link rel="stylesheet" href="assets/css/pieces-of-hope.css">
+    <script type="module" src="assets/js/poh/campaigns.js"></script>
+</head>
+<body class="poh-page poh-shell">
+    <a class="poh-skip" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION (MASTER TEMPLATE) -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="The Good Box Project Logo">
+                <div class="logo-text">
+                    <span>THE GOOD BOX CHARITABLE TRUST</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="site-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="mission.html" class="nav-link">Mission & Vision</a></li>
+                <li><a href="founders.html" class="nav-link">Founders</a></li>
+                <li><a href="collaborate.html" class="nav-link">Collaborate</a></li>
+                <li><a href="pieces-of-hope.html" class="nav-link active">Pieces of Hope</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="donate.html" class="donate-btn-nav">Donate</a></li>
+            </ul>
+            <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main">
+        <!-- INTRODUCTION -->
+        <header class="poh-intro">
+            <div class="container">
+                <p class="poh-eyebrow">The Good Box Project</p>
+                <h1 class="poh-intro__title">Pieces of Hope</h1>
+                <p class="poh-intro__lede">
+                    Each picture shows a real need: a classroom, a kitchen, a place of care.
+                    As contributions are verified, the picture fills in, piece by piece, until the work can begin.
+                </p>
+                <ol class="poh-how">
+                    <li><div><strong>Choose a cause</strong><span>Every campaign has a clear goal and a story.</span></div></li>
+                    <li><div><strong>Give any amount</strong><span>Pay by UPI from your own app. No fixed packages.</span></div></li>
+                    <li><div><strong>Watch it fill in</strong><span>Our team verifies each contribution, then the picture grows.</span></div></li>
+                </ol>
+            </div>
+        </header>
+
+        <!-- CAMPAIGNS -->
+        <section class="poh-listing" aria-label="Campaigns">
+            <div class="container">
+                <div class="poh-filters" data-poh-filters role="group" aria-label="Filter campaigns by cause" hidden></div>
+                <p class="poh-visually-hidden" role="status" data-poh-status></p>
+
+                <div data-poh-state></div>
+
+                <section class="poh-group" data-poh-open-wrap aria-labelledby="poh-open-title" hidden>
+                    <h2 class="poh-heading" id="poh-open-title">Pictures waiting to be completed</h2>
+                    <p class="poh-subtle">Contribute any amount. The picture and total update once our team verifies your transfer.</p>
+                    <div class="poh-grid" data-poh-open></div>
+                </section>
+
+                <section class="poh-group" data-poh-funded-wrap aria-labelledby="poh-funded-title" hidden>
+                    <h2 class="poh-heading" id="poh-funded-title">Completed pictures</h2>
+                    <p class="poh-subtle">Fully funded thanks to people like you. Open any campaign to follow the work and see its impact.</p>
+                    <div class="poh-grid" data-poh-funded></div>
+                </section>
+
+                <div class="poh-more" data-poh-more hidden></div>
+
+                <noscript>
+                    <div class="poh-message">
+                        <p class="poh-message__title">Please enable JavaScript to see our campaigns.</p>
+                        <p class="poh-message__body">You can still <a class="poh-link" href="donate.html">donate to our general fund</a>.</p>
+                    </div>
+                </noscript>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (MASTER TEMPLATE) -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>The Good Box Charitable Trust</h4>
+                    <p>Restoring dignity, one Good Box at a time. A non-profit charitable trust.</p>
+                    <p style="margin-top: 10px; font-family: monospace; color: #bbb; letter-spacing: 1px;">
+                        PAN : AAFTT4362F
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="mission.html">Mission & Vision</a></li>
+                        <li><a href="founders.html">Founders</a></li>
+                        <li><a href="collaborate.html">Collaborate</a></li>
+                        <li><a href="pieces-of-hope.html">Pieces of Hope</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="donate.html" style="color: var(--secondary-color); font-weight: 700;">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="contact-info">
+                        <p>📞 9619766033</p>
+                        <p>✉️ thegoodboxproject@outlook.com</p>
+                        <p>📍 Mumbai, India.</p>
+                    </div>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="https://www.instagram.com/thegoodboxproject" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 3.8 7.6v8.8A3.6 3.6 0 0 0 7.6 20.2h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/the-good-box-charitable-trust/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        </a>
+                        <a href="https://www.x.com/TheGoodBox_" target="_blank" rel="noopener" class="social-icon" aria-label="X (Twitter)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/people/The-Good-Box-Charitable-Trust/61579538102226/#" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.42c-1.1 0-1.42.68-1.42 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.77-.75 8.44-4.9 8.44-9.94 0-5.53-4.5-10.02-10-10.02z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@TheGoodBoxProject" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 The Good Box Charitable Trust. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+/* =========================================================================
+   Pieces of Hope: site shell for the NEW pages only
+   (pieces-of-hope.html, pieces-of-hope/campaign.html).
+
+   This mirrors the "master template" CSS that every existing page carries
+   inline (variables, reset, navbar, footer). It contains global selectors,
+   so it must NEVER be linked from the existing pages. They keep their own
+   inline styles untouched.
+   ========================================================================= */
+
+:root {
+    --primary-color: #3A5F40;
+    --primary-dark: #2C4730;
+    --secondary-color: #D4A373;
+    --accent-color: #BC4749;
+    --bg-body: #FDFBF7;
+    --bg-section-alt: #F3F0EB;
+    --text-dark: #2C3E50;
+    --text-light: #5D6D7E;
+    --white: #ffffff;
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Lato', sans-serif;
+    --shadow-card: 0 10px 30px rgba(0,0,0,0.05);
+    --radius-card: 12px;
+    --transition: all 0.3s ease;
+    --nav-height-desktop: 100px;
+    --nav-height-mobile: 70px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height-desktop) + 16px); }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    padding-top: var(--nav-height-desktop);
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+.section-padding { padding: 80px 0; }
+.text-center { text-align: center; }
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* ---------- Navbar (same as the existing pages) ---------- */
+.navbar {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    height: var(--nav-height-desktop);
+    display: flex;
+    align-items: center;
+    overflow: visible;
+}
+.nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    height: 100%;
+    position: relative;
+    z-index: 1001;
+    gap: 15px;
+}
+.logo img { height: 130px; width: auto; object-fit: contain; }
+.logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; margin-top: 15px; }
+.logo-text span {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.nav-menu { display: flex; align-items: center; gap: 25px; }
+.nav-link { font-size: 1rem; font-weight: 500; color: var(--text-dark); position: relative; }
+.nav-link:hover, .nav-link.active { color: var(--primary-color); }
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.donate-btn-nav {
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-left: 10px;
+}
+.donate-btn-nav:hover { background-color: #a63b3d; color: var(--white); }
+
+/* Hamburger as a real button (the existing pages use a div). */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 8px;
+    border-radius: 6px;
+}
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--text-dark);
+    transition: all 0.3s ease-in-out;
+}
+
+/* ---------- Footer (same as the existing pages) ---------- */
+footer { background-color: #1a2e1f; color: #ccc; padding: 60px 0 20px; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 40px;
+}
+.footer-col h4 { color: var(--white); margin-bottom: 20px; font-family: var(--font-heading); }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a:hover { color: var(--secondary-color); padding-left: 5px; }
+.social-icons { display: flex; gap: 15px; flex-wrap: wrap; }
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+.social-icon:hover { background: var(--secondary-color); color: var(--white); }
+.social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+.contact-info p { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.copyright { text-align: center; font-size: 0.85rem; opacity: 0.6; margin-top: 20px; }
+
+/* Visible keyboard focus across the new pages. */
+.poh-shell a:focus-visible,
+.poh-shell button:focus-visible,
+.poh-shell input:focus-visible,
+.poh-shell select:focus-visible,
+.poh-shell textarea:focus-visible {
+    outline: 3px solid var(--primary-color, #3A5F40);
+    outline-offset: 2px;
+}
+/* On the dark footer and on filled buttons a light ring stays visible. */
+.poh-shell footer a:focus-visible,
+.poh-shell .donate-btn-nav:focus-visible { outline-color: #FDFBF7; box-shadow: 0 0 0 5px #3A5F40; }
+
+/* ---------- Responsive (same breakpoints as the existing pages) ---------- */
+/* Pieces of Hope nav item: keep each link on one line; tighten the menu slightly on smaller desktops */
+.nav-link { white-space: nowrap; }
+@media (max-width: 1200px) {
+    .nav-menu { gap: 15px; }
+    .nav-link { font-size: 0.9rem; }
+}
+
+@media (max-width: 992px) {
+    .nav-menu { gap: 15px; }
+    .nav-link { font-size: 0.9rem; }
+    .logo-text { display: none; }
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: calc(var(--nav-height-mobile) + 12px); }
+    body { padding-top: var(--nav-height-mobile); }
+    .navbar { height: var(--nav-height-mobile); }
+    .logo img { height: 50px; }
+    .logo-text { margin-top: 0; }
+    .section-title { font-size: 2rem; }
+    .hamburger { display: block; z-index: 1001; }
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: var(--nav-height-mobile);
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        transition: 0.3s;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        max-height: calc(100vh - var(--nav-height-mobile));
+        overflow-y: auto;
+    }
+    .nav-menu.active { left: 0; }
+    .donate-btn-nav { margin: 10px auto 0; display: inline-block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .nav-menu, .bar, a { transition: none; }
+}

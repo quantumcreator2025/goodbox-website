@@ -1,0 +1,20 @@
+# Local browser-tool artefacts (screenshots, page snapshots, console logs)
+.playwright-mcp/
+
+# Development-only Pieces of Hope fixtures and sample artwork: never committed or deployed
+assets/poh-dev/
+
+# Backups, dumps and local exports
+*.dump
+*.backup
+*.bak
+*.sql
+
+# OS / editor / local tooling
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.vercel/
+.env*

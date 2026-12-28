@@ -19,6 +19,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
 
+    <!-- Pieces of Hope (all selectors scoped to .poh-*) -->
+    <link rel="stylesheet" href="assets/css/pieces-of-hope.css">
+
     <style>
         /* =========================================
            1. CSS VARIABLES & RESET
@@ -780,6 +783,13 @@
            MEDIA QUERIES
            ========================================= */
         
+        /* Pieces of Hope nav item: keep each link on one line; tighten the menu slightly on smaller desktops */
+        .nav-link { white-space: nowrap; }
+        @media (max-width: 1200px) {
+            .nav-menu { gap: 15px; }
+            .nav-link { font-size: 0.9rem; }
+        }
+
         /* Tablet and Mobile */
         @media (max-width: 992px) {
             .nav-menu { gap: 15px; }
@@ -874,6 +884,7 @@
                 <li><a href="mission.html" class="nav-link">Mission & Vision</a></li>
                 <li><a href="founders.html" class="nav-link">Founders</a></li>
                 <li><a href="collaborate.html" class="nav-link">Collaborate</a></li>
+                <li><a href="pieces-of-hope.html" class="nav-link">Pieces of Hope</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
                 <!-- DONATE BUTTON -->
                 <li><a href="donate.html" class="donate-btn-nav">Donate</a></li>
@@ -1046,6 +1057,20 @@
         </div>
     </section>
 
+    <!-- PIECES OF HOPE: shown only when the CRM returns featured campaigns -->
+    <section id="pieces-of-hope" class="section-padding poh-home" aria-labelledby="poh-home-title" data-poh-home hidden>
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title" id="poh-home-title">Pieces of Hope</h2>
+                <p class="intro-text">Every contribution completes the picture.</p>
+            </div>
+            <div class="poh-home__grid" data-poh-home-list></div>
+            <div class="poh-home__more">
+                <a href="pieces-of-hope.html" class="poh-link">Explore all campaigns</a>
+            </div>
+        </div>
+    </section>
+
     <!-- 6. IMPACT SECTION -->
     <section id="impact" class="section-padding impact-section">
         <div class="container">
@@ -1181,6 +1206,7 @@
                         <li><a href="mission.html">Mission & Vision</a></li>
                         <li><a href="founders.html">Founders</a></li>
                         <li><a href="collaborate.html">Collaborate</a></li>
+                        <li><a href="pieces-of-hope.html">Pieces of Hope</a></li>
                         <li><a href="contact.html">Contact</a></li>
                         <li><a href="donate.html" style="color: var(--secondary-color); font-weight: 700;">Donate</a></li>
                     </ul>
@@ -1298,5 +1324,8 @@
 
         });
     </script>
+
+    <!-- Pieces of Hope homepage section (fails silently; section stays hidden) -->
+    <script type="module" src="assets/js/poh/home-section.js"></script>
 </body>
 </html>

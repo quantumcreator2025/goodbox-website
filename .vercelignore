@@ -1,0 +1,6 @@
+# Development-only Pieces of Hope fixtures and sample artwork.
+# They can only activate on localhost anyway; this keeps them out of every deployment.
+assets/poh-dev/
+
+# Local browser-tool artefacts
+.playwright-mcp/

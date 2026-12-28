@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pieces of Hope | The Good Box Project</title>
+    <meta name="description" content="Help complete a real need, piece by piece. Every verified contribution fills in the picture.">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Good Box Project">
+    <meta property="og:title" content="Pieces of Hope | The Good Box Project">
+    <meta property="og:description" content="Every contribution completes the picture. Give any amount towards a real need.">
+    <meta property="og:image" content="https://www.thegoodboxproject.org/assets/images/logo.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/poh-shell.css">
+    <link rel="stylesheet" href="../assets/css/pieces-of-hope.css">
+    <script type="module" src="../assets/js/poh/campaign-detail.js"></script>
+</head>
+<body class="poh-page poh-shell">
+    <a class="poh-skip" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION (MASTER TEMPLATE) -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/logo.png" alt="The Good Box Project Logo">
+                <div class="logo-text">
+                    <span>THE GOOD BOX CHARITABLE TRUST</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="site-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../mission.html" class="nav-link">Mission & Vision</a></li>
+                <li><a href="../founders.html" class="nav-link">Founders</a></li>
+                <li><a href="../collaborate.html" class="nav-link">Collaborate</a></li>
+                <li><a href="../pieces-of-hope.html" class="nav-link active">Pieces of Hope</a></li>
+                <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                <li><a href="../donate.html" class="donate-btn-nav">Donate</a></li>
+            </ul>
+            <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main" class="poh-detail-page">
+        <div class="container">
+            <nav class="poh-breadcrumb" aria-label="Breadcrumb">
+                <a href="../pieces-of-hope.html">← All Pieces of Hope</a>
+            </nav>
+
+            <div data-poh-page-state role="status"></div>
+
+            <noscript>
+                <div class="poh-message">
+                    <p class="poh-message__title">Please enable JavaScript to view this campaign.</p>
+                    <p class="poh-message__body">You can still <a class="poh-link" href="../donate.html">donate to our general fund</a>.</p>
+                </div>
+            </noscript>
+
+            <article class="poh-detail" data-poh-detail hidden>
+                <!-- Title, category, summary -->
+                <header class="poh-detail__head">
+                    <div class="poh-detail__meta" data-poh-meta></div>
+                    <h1 class="poh-detail__title" data-poh-title tabindex="-1"></h1>
+                    <p class="poh-detail__summary" data-poh-summary></p>
+                </header>
+
+                <!-- Artwork and verified progress -->
+                <div class="poh-detail__visual">
+                    <figure class="poh-detail__figure">
+                        <div class="poh-detail__art" data-poh-art></div>
+                        <figcaption class="poh-detail__art-note">
+                            The picture fills in as contributions are verified by our team. Pieces have no price; any amount helps.
+                        </figcaption>
+                    </figure>
+                    <div class="poh-detail__stats">
+                        <div data-poh-progress></div>
+                        <p class="poh-asof" data-poh-asof aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Contribution -->
+                <section class="poh-detail__donate poh-donate" id="contribute" aria-labelledby="poh-donate-title" data-poh-donate>
+                    <h2 class="poh-donate__title" id="poh-donate-title" data-poh-donate-title tabindex="-1">Add your piece</h2>
+
+                    <p class="poh-previous" data-poh-previous hidden></p>
+
+                    <!-- Funded or closed -->
+                    <div class="poh-closed" data-poh-closed hidden>
+                        <p class="poh-closed__title" data-poh-closed-title></p>
+                        <p data-poh-closed-body></p>
+                        <div class="poh-closed__actions">
+                            <button type="button" class="poh-link-btn" data-poh-reconcile>Already transferred money for this campaign? Submit your payment details</button>
+                            <a class="poh-link-btn" href="#poh-others-title">See pictures that still need help</a>
+                        </div>
+                    </div>
+
+                    <ol class="poh-steps" data-poh-steps aria-label="Steps to contribute">
+                        <li data-step-marker="amount" aria-current="step"><span>1</span> Amount</li>
+                        <li data-step-marker="pay"><span>2</span> Pay</li>
+                        <li data-step-marker="confirm"><span>3</span> Confirm</li>
+                    </ol>
+
+                    <p class="poh-notice" data-poh-goal-notice role="status" hidden></p>
+
+                    <!-- Step 1: amount -->
+                    <div class="poh-step" data-step="amount">
+                        <h3 class="poh-step__title" tabindex="-1">Choose your contribution</h3>
+                        <label class="poh-label" for="poh-amount">Amount in rupees</label>
+                        <div class="poh-amount">
+                            <span class="poh-amount__symbol" aria-hidden="true">₹</span>
+                            <input id="poh-amount" class="poh-amount__input" type="text" inputmode="decimal" autocomplete="off"
+                                   placeholder="Enter any amount" aria-describedby="poh-amount-hint poh-amount-error">
+                        </div>
+                        <p class="poh-field-error" id="poh-amount-error" data-poh-amount-error role="alert"></p>
+                        <div class="poh-suggest" role="group" aria-label="Suggested amounts (optional)" data-poh-suggest></div>
+                        <p class="poh-hint" id="poh-amount-hint" data-poh-amount-hint></p>
+                        <p class="poh-preview" data-poh-preview aria-live="polite"></p>
+                        <button type="button" class="poh-btn poh-btn--accent poh-btn--block" data-poh-to-pay>Continue to payment</button>
+                    </div>
+
+                    <!-- Step 2: pay in your own app -->
+                    <div class="poh-step" data-step="pay" hidden>
+                        <h3 class="poh-step__title" tabindex="-1">Pay <span data-poh-pay-amount></span> from your own app</h3>
+                        <p class="poh-muted">
+                            You transfer the money yourself, using your own UPI or banking app.
+                            This website does not collect or process payments.
+                        </p>
+
+                        <fieldset class="poh-methods">
+                            <legend class="poh-label">Payment method</legend>
+                            <label class="poh-method">
+                                <input type="radio" name="poh-method" value="UPI" checked>
+                                <span class="poh-method__name">UPI</span>
+                                <span class="poh-method__desc">Scan the QR code with any UPI app</span>
+                            </label>
+                            <label class="poh-method" data-poh-bank-option>
+                                <input type="radio" name="poh-method" value="BANK_TRANSFER">
+                                <span class="poh-method__name">Bank transfer</span>
+                                <span class="poh-method__desc" data-poh-bank-desc>NEFT, IMPS or RTGS from your bank</span>
+                            </label>
+                        </fieldset>
+
+                        <div class="poh-pay-panel" data-poh-panel="UPI">
+                            <div class="poh-qr">
+                                <img data-poh-qr alt="UPI QR code for The Good Box Charitable Trust" width="320" height="320" decoding="async">
+                            </div>
+                            <dl class="poh-details" data-poh-upi-details></dl>
+                            <ol class="poh-instructions">
+                                <li>Open any UPI app on your phone.</li>
+                                <li>Scan the QR code. If you are on the same phone, pay to the UPI ID above instead.</li>
+                                <li>Enter exactly <strong data-poh-amount-inline></strong>. <span data-poh-amount-copy></span></li>
+                                <li>Check that the payee is <strong>The Good Box Charitable Trust</strong>, then complete the payment.</li>
+                                <li>Note the UPI transaction reference (UTR, usually 12 digits) shown after payment. You will need it in the next step.</li>
+                            </ol>
+                        </div>
+
+                        <div class="poh-pay-panel" data-poh-panel="BANK_TRANSFER" hidden>
+                            <dl class="poh-details" data-poh-bank-details></dl>
+                            <ol class="poh-instructions">
+                                <li>Add this account as a beneficiary in your banking app, if needed.</li>
+                                <li>Transfer exactly <strong data-poh-amount-inline></strong> by NEFT, IMPS or RTGS. <span data-poh-amount-copy></span></li>
+                                <li>Note the transaction reference (UTR) your bank shows. You will need it in the next step.</li>
+                            </ol>
+                        </div>
+
+                        <div class="poh-step__actions">
+                            <button type="button" class="poh-btn poh-btn--primary" data-poh-to-confirm>I’ve made the payment</button>
+                            <button type="button" class="poh-link-btn" data-poh-back="amount">Change amount</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: submit payment details -->
+                    <div class="poh-step" data-step="confirm" hidden>
+                        <h3 class="poh-step__title" tabindex="-1">Tell us about your payment</h3>
+                        <p class="poh-muted" style="margin-bottom: 18px;">
+                            We match these details with the transfer. Your contribution is added to the picture only after our team verifies it.
+                        </p>
+                        <div class="poh-error-summary" data-poh-form-error role="alert" tabindex="-1" hidden></div>
+
+                        <form class="poh-form" data-poh-form novalidate>
+                            <div class="poh-field">
+                                <label class="poh-label" for="poh-f-amount">Amount you paid (₹)</label>
+                                <input id="poh-f-amount" class="poh-input poh-input--amount" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="poh-f-amount-error">
+                                <p class="poh-field-error" id="poh-f-amount-error"></p>
+                            </div>
+
+                            <div class="poh-field">
+                                <label class="poh-label" for="poh-f-name">Your name</label>
+                                <input id="poh-f-name" class="poh-input" type="text" autocomplete="name" maxlength="120" required aria-describedby="poh-f-name-error">
+                                <p class="poh-field-error" id="poh-f-name-error"></p>
+                            </div>
+
+                            <div class="poh-form__row">
+                                <div class="poh-field">
+                                    <label class="poh-label" for="poh-f-email">Email address</label>
+                                    <input id="poh-f-email" class="poh-input" type="email" autocomplete="email" maxlength="200" required aria-describedby="poh-f-email-error">
+                                    <p class="poh-field-error" id="poh-f-email-error"></p>
+                                </div>
+                                <div class="poh-field">
+                                    <label class="poh-label" for="poh-f-phone">Phone <small>(optional)</small></label>
+                                    <input id="poh-f-phone" class="poh-input" type="tel" autocomplete="tel" maxlength="20" aria-describedby="poh-f-phone-error">
+                                    <p class="poh-field-error" id="poh-f-phone-error"></p>
+                                </div>
+                            </div>
+
+                            <div class="poh-form__row">
+                                <div class="poh-field">
+                                    <label class="poh-label" for="poh-f-method">Paid by</label>
+                                    <select id="poh-f-method" class="poh-input" required aria-describedby="poh-f-method-error">
+                                        <option value="UPI">UPI</option>
+                                        <option value="BANK_TRANSFER">Bank transfer</option>
+                                    </select>
+                                    <p class="poh-field-error" id="poh-f-method-error"></p>
+                                </div>
+                                <div class="poh-field">
+                                    <label class="poh-label" for="poh-f-date">Payment date</label>
+                                    <input id="poh-f-date" class="poh-input" type="date" required aria-describedby="poh-f-date-error">
+                                    <p class="poh-field-error" id="poh-f-date-error"></p>
+                                </div>
+                            </div>
+
+                            <div class="poh-field">
+                                <label class="poh-label" for="poh-f-ref">Transaction reference (UTR)</label>
+                                <input id="poh-f-ref" class="poh-input poh-mono" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="poh-f-ref-hint poh-f-ref-error">
+                                <p class="poh-hint" id="poh-f-ref-hint">Shown in your UPI or banking app after the payment, e.g. a 12-digit UPI reference.</p>
+                                <p class="poh-field-error" id="poh-f-ref-error"></p>
+                            </div>
+
+                            <div class="poh-field">
+                                <label class="poh-consent" for="poh-f-consent">
+                                    <input id="poh-f-consent" type="checkbox" required aria-describedby="poh-f-consent-error">
+                                    <span>I confirm that I have transferred this amount to The Good Box Charitable Trust, that these details are correct, and that the trust may contact me about this contribution.</span>
+                                </label>
+                                <p class="poh-field-error" id="poh-f-consent-error"></p>
+                            </div>
+
+                            <div class="poh-step__actions">
+                                <button type="submit" class="poh-btn poh-btn--accent" data-poh-submit>Submit payment details</button>
+                                <button type="button" class="poh-link-btn" data-poh-back-confirm>Back</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 4: submitted, awaiting verification -->
+                    <div class="poh-step" data-step="done" hidden>
+                        <h3 class="poh-step__title" tabindex="-1">Thank you for supporting this cause.</h3>
+                        <p class="poh-done__lead">Your donation details have been submitted and are awaiting verification by our team.</p>
+                        <div class="poh-reference">
+                            <span class="poh-reference__label">Submission reference</span>
+                            <div class="poh-reference__row">
+                                <strong class="poh-reference__value poh-mono" data-poh-ref></strong>
+                                <span data-poh-ref-copy></span>
+                            </div>
+                        </div>
+                        <p class="poh-muted">
+                            Please keep this reference. The campaign total and the picture change only after our team has verified the transfer.
+                        </p>
+                        <div class="poh-step__actions">
+                            <button type="button" class="poh-btn poh-btn--outline" data-poh-restart>Back to the campaign</button>
+                            <a class="poh-link-btn" href="../pieces-of-hope.html">Explore other campaigns</a>
+                        </div>
+                    </div>
+                </section>
+            </article>
+
+            <div class="poh-detail-more" data-poh-detail-more hidden>
+                <section data-poh-story-wrap aria-labelledby="poh-story-title" hidden>
+                    <h2 class="poh-heading" id="poh-story-title">The story</h2>
+                    <div class="poh-prose" data-poh-story></div>
+                </section>
+
+                <section aria-labelledby="poh-journey-title">
+                    <h2 class="poh-heading" id="poh-journey-title">From funding to impact</h2>
+                    <ol class="poh-journey" data-poh-journey></ol>
+                    <p class="poh-journey-note" data-poh-journey-note></p>
+                </section>
+
+                <section data-poh-updates-wrap aria-labelledby="poh-updates-title" hidden>
+                    <h2 class="poh-heading" id="poh-updates-title">Updates</h2>
+                    <ol class="poh-updates" data-poh-updates></ol>
+                </section>
+
+                <section aria-labelledby="poh-share-title">
+                    <h2 class="poh-heading" id="poh-share-title">Share this picture</h2>
+                    <div class="poh-share" data-poh-share></div>
+                </section>
+
+                <section data-poh-others-wrap aria-labelledby="poh-others-title" hidden>
+                    <h2 class="poh-heading" id="poh-others-title">Other pictures waiting to be completed</h2>
+                    <div class="poh-grid" data-poh-others></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (MASTER TEMPLATE) -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>The Good Box Charitable Trust</h4>
+                    <p>Restoring dignity, one Good Box at a time. A non-profit charitable trust.</p>
+                    <p style="margin-top: 10px; font-family: monospace; color: #bbb; letter-spacing: 1px;">
+                        PAN : AAFTT4362F
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../mission.html">Mission & Vision</a></li>
+                        <li><a href="../founders.html">Founders</a></li>
+                        <li><a href="../collaborate.html">Collaborate</a></li>
+                        <li><a href="../pieces-of-hope.html">Pieces of Hope</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../donate.html" style="color: var(--secondary-color); font-weight: 700;">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="contact-info">
+                        <p>📞 9619766033</p>
+                        <p>✉️ thegoodboxproject@outlook.com</p>
+                        <p>📍 Mumbai, India.</p>
+                    </div>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="https://www.instagram.com/thegoodboxproject" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 3.8 7.6v8.8A3.6 3.6 0 0 0 7.6 20.2h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/the-good-box-charitable-trust/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        </a>
+                        <a href="https://www.x.com/TheGoodBox_" target="_blank" rel="noopener" class="social-icon" aria-label="X (Twitter)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/people/The-Good-Box-Charitable-Trust/61579538102226/#" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.42c-1.1 0-1.42.68-1.42 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.77-.75 8.44-4.9 8.44-9.94 0-5.53-4.5-10.02-10-10.02z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@TheGoodBoxProject" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 The Good Box Charitable Trust. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
